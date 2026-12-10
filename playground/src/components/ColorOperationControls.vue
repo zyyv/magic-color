@@ -13,7 +13,9 @@ const operations: { value: Operation, label: string, icon: string }[] = [
 
 const isHue = computed(() => operation.value === 'hue')
 const displayValue = computed(() => isHue.value
-  ? `${hueOffset.value > 0 ? '+' : ''}${hueOffset.value}°`
+  ? `${hueOffset.value > 0
+    ? '+'
+    : ''}${hueOffset.value}°`
   : amount.value.toFixed(2))
 </script>
 

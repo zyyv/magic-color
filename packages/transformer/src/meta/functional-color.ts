@@ -6,8 +6,11 @@ type ChannelFormats = [number | 'angle', number | 'angle', number | 'angle']
 
 function parseChannel(token: string, format: ChannelFormats[number]) {
   const value = Number.parseFloat(token)
-  if (format !== 'angle')
-    return token.endsWith('%') && format !== 100 ? (value / 100) * format : value
+  if (format !== 'angle') {
+    return token.endsWith('%') && format !== 100
+      ? (value / 100) * format
+      : value
+  }
 
   const angle = token.toLowerCase()
   if (angle.endsWith('turn'))
@@ -25,7 +28,9 @@ export function parseFunctionalColor(match: RegExpMatchArray | null, formats: Ch
 
   const values = match.slice(1, 4).map((token, i) => parseChannel(token, formats[i])) as [number, number, number]
   const alphaText = match[4] ?? '1'
-  const alpha = Number.parseFloat(alphaText) / (alphaText.endsWith('%') ? 100 : 1)
+  const alpha = Number.parseFloat(alphaText) / (alphaText.endsWith('%')
+    ? 100
+    : 1)
   if (values.every(Number.isFinite) && alpha >= 0 && alpha <= 1)
     return { values, alpha }
 }

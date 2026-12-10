@@ -26,13 +26,19 @@ export function parseLab(color: string): { values: LabColor, alpha: number } {
 }
 
 function linearToSrgb(r: number): number {
-  r = 255 * (r <= 0.0031308 ? 12.92 * r : 1.055 * r ** (1 / 2.4) - 0.055)
+  r = 255 * (r <= 0.0031308
+    ? 12.92 * r
+    : 1.055 * r ** (1 / 2.4) - 0.055)
   return Math.min(Math.max(0, r), 255)
 }
 
 export function labToRgb(color: LabColor): RgbColor {
   const [r, g, blue] = xyzD50ToLinearRgb(...labToXyzD50(color))
-  return [linearToSrgb(r), linearToSrgb(g), linearToSrgb(blue)]
+  return [
+    linearToSrgb(r),
+    linearToSrgb(g),
+    linearToSrgb(blue),
+  ]
 }
 
 export function labToHex(color: LabColor): HexColor {
@@ -50,7 +56,9 @@ export function labToHsb(color: LabColor): HsbColor {
 export function labToLch(color: LabColor): LchColor {
   const [l, a, b] = color
   const c = Math.sqrt(a * a + b * b)
-  const h = c < 0.00005 ? 0 : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
+  const h = c < 0.00005
+    ? 0
+    : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
   return [l, c, h]
 }
 

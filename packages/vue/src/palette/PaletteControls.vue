@@ -43,7 +43,9 @@ const barStyle = computed(() => ({
   backgroundColor: getBarBgColor(),
   cursor: props.disable ? 'not-allowed' : 'grab',
   userSelect: 'none',
-  ...((props.disable || props.type === 'normal') ? { transition: 'left 0.3s ease-in-out' } : {}),
+  ...((props.disable || props.type === 'normal')
+    ? { transition: 'left 0.3s ease-in-out' }
+    : {}),
 } as any))
 
 const wrapperStyle = computed(() => ({
@@ -61,7 +63,11 @@ function getBarBgColor() {
       return new Magicolor(c, 'rgb', model.value).css()
     }
     case 'hue':
-      return new Magicolor([Math.round(model.value * 360), 100, 100], 'hsb', 1).hex()
+      return new Magicolor([
+        Math.round(model.value * 360),
+        100,
+        100,
+      ], 'hsb', 1).hex()
     default:
       return props.barColor
   }
@@ -70,7 +76,9 @@ function getBarBgColor() {
 function drawColorAlpha(ctx: CanvasRenderingContext2D) {
   for (let col = 0; col < props.width / 3; col++) {
     for (let row = 0; row < props.height / 3; row++) {
-      ctx.fillStyle = (col + row) % 2 === 0 ? 'lightgray' : 'white'
+      ctx.fillStyle = (col + row) % 2 === 0
+        ? 'lightgray'
+        : 'white'
       ctx.fillRect(col * 3, row * 3, 3, 3)
     }
   }
@@ -121,7 +129,13 @@ function redraw() {
 }
 
 onMounted(redraw)
-watch(() => [props.width, props.height, props.type, props.color, props.wrapperColor], redraw, { flush: 'post' })
+watch(() => [
+  props.width,
+  props.height,
+  props.type,
+  props.color,
+  props.wrapperColor,
+], redraw, { flush: 'post' })
 </script>
 
 <template>

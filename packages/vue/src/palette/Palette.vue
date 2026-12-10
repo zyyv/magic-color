@@ -34,9 +34,13 @@ function updateColor(updated: Magicolor<ColorType>, round: boolean, opacity?: nu
     emit('update:alpha', opacity)
 }
 
-const panelType = computed(() => type.value === 'hsl' ? 'hsl' : 'hsb')
+const panelType = computed(() => type.value === 'hsl'
+  ? 'hsl'
+  : 'hsb')
 const panelColor = computed({
-  get: () => panelType.value === 'hsl' ? currentColor.value.hsl(false) : currentColor.value.hsb(),
+  get: () => panelType.value === 'hsl'
+    ? currentColor.value.hsl(false)
+    : currentColor.value.hsb(),
   set: (v) => {
     updateColor(mc(v, panelType.value), panelType.value !== 'hsl')
   },
@@ -49,11 +53,17 @@ const hue = computed({
       return angle / 360
 
     const wrapped = angle % 360
-    return (wrapped < 0 ? wrapped + 360 : wrapped) / 360
+    return (wrapped < 0
+      ? wrapped + 360
+      : wrapped) / 360
   },
   set: (v) => {
     const [, saturation, lightnessOrBrightness] = panelColor.value
-    panelColor.value = [Math.round(v * 360), saturation, lightnessOrBrightness]
+    panelColor.value = [
+      Math.round(v * 360),
+      saturation,
+      lightnessOrBrightness,
+    ]
   },
 })
 
@@ -73,8 +83,12 @@ const colorValue = computed({
   },
   set: (v: ColorValue) => {
     const updated = mc(v, type.value)
-    const digits = typeof v === 'string' ? v.replace(/^#/, '').length : 0
-    updateColor(updated, false, digits === 4 || digits === 8 ? updated.alpha : undefined)
+    const digits = typeof v === 'string'
+      ? v.replace(/^#/, '').length
+      : 0
+    updateColor(updated, false, digits === 4 || digits === 8
+      ? updated.alpha
+      : undefined)
   },
 })
 

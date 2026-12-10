@@ -28,7 +28,9 @@ function linearToSrgbChannel(v: number) {
     return 0
   if (v >= 1)
     return 1
-  return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055
+  return v <= 0.0031308
+    ? 12.92 * v
+    : 1.055 * v ** (1 / 2.4) - 0.055
 }
 
 export function oklabToRgb(color: LabColor): RgbColor {
@@ -39,7 +41,11 @@ export function oklabToRgb(color: LabColor): RgbColor {
   const b = linearToSrgbChannel(b_l) * 255
 
   const clamp = (v: number) => Math.min(Math.max(0, v), 255)
-  return [clamp(r), clamp(g), clamp(b)]
+  return [
+    clamp(r),
+    clamp(g),
+    clamp(b),
+  ]
 }
 
 export function oklabToHex(color: LabColor): HexColor {
@@ -65,6 +71,8 @@ export function oklabToLch(color: LabColor): LchColor {
 export function oklabToOklch(color: LabColor): LchColor {
   const [l, a, b] = color
   const c = Math.sqrt(a * a + b * b)
-  const h = c < 0.00005 ? 0 : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
+  const h = c < 0.00005
+    ? 0
+    : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
   return [l, c, h]
 }

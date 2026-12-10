@@ -40,10 +40,14 @@ export function hslToRgb(color: HslColor): RgbColor {
   else {
     const t3 = [0, 0, 0]
     const c = [0, 0, 0]
-    const t2 = lNorm < 0.5 ? lNorm * (1 + sNorm) : lNorm + sNorm - lNorm * sNorm
+    const t2 = lNorm < 0.5
+      ? lNorm * (1 + sNorm)
+      : lNorm + sNorm - lNorm * sNorm
     const t1 = 2 * lNorm - t2
     const hue = h % 360
-    const h_ = (hue < 0 ? hue + 360 : hue) / 360
+    const h_ = (hue < 0
+      ? hue + 360
+      : hue) / 360
 
     t3[0] = h_ + 1 / 3
     t3[1] = h_

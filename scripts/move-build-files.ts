@@ -18,7 +18,9 @@ async function moveBuildFiles(dirPath: string, depth = 0) {
       // await fs.rmdir(p)
     }
     else {
-      const targetDirPath = !dirPath.includes('play') ? dirPath.replace('dist', 'dist/play') : dirPath
+      const targetDirPath = !dirPath.includes('play')
+        ? dirPath.replace('dist', 'dist/play')
+        : dirPath
       await ensureTargetDirExists(targetDirPath)
       await fs.rename(p, path.resolve(targetDirPath, file))
     }

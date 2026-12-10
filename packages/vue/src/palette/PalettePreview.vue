@@ -18,7 +18,9 @@ const ctx = ref<CanvasRenderingContext2D | null>(null)
 function drawBg(ctx: CanvasRenderingContext2D) {
   for (let col = 0; col < props.width / 3; col++) {
     for (let row = 0; row < props.height / 3; row++) {
-      ctx.fillStyle = (col + row) % 2 === 0 ? 'lightgray' : 'white'
+      ctx.fillStyle = (col + row) % 2 === 0
+        ? 'lightgray'
+        : 'white'
       ctx.fillRect(col * 3, row * 3, 3, 3)
     }
   }

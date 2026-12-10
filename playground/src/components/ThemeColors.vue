@@ -25,7 +25,9 @@ const activeShade = computed(() => {
   const exact = tableData.value.find(row => mc(row.color).hex().toLowerCase() === baseHex.value.toLowerCase())
   if (exact)
     return exact.shade
-  return tableData.value.reduce((best, row) => mc.deltaE(baseHex.value, row.color) < mc.deltaE(baseHex.value, best.color) ? row : best).shade
+  return tableData.value.reduce((best, row) => mc.deltaE(baseHex.value, row.color) < mc.deltaE(baseHex.value, best.color)
+    ? row
+    : best).shade
 })
 
 onClickOutside(pickerAnchor, () => pickerOpen.value = false)

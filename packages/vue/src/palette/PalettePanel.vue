@@ -26,7 +26,10 @@ const emit = defineEmits<{
 const ctx = ref<CanvasRenderingContext2D | null>(null)
 const { canvasRef, barRef, onMouseDown } = useControlBlock({
   onChange: ({ x, y }) => {
-    emit('change', { x: toPercent(x), y: toPercent(y) })
+    emit('change', {
+      x: toPercent(x),
+      y: toPercent(y),
+    })
   },
   overflows: false,
 })
@@ -46,13 +49,17 @@ const barStyle = computed(() => ({
   borderRadius: '50%',
   border: '2px solid white',
   boxShadow: 'rgba(0, 0, 0, 0.2) 0px 0px 0px 0.6px',
-  backgroundColor: new Magicolor(props.color, props.type === 'hsl' ? 'hsl' : 'hsb').hex(),
+  backgroundColor: new Magicolor(props.color, props.type === 'hsl'
+    ? 'hsl'
+    : 'hsb').hex(),
   cursor: 'grab',
   userSelect: 'none',
 } as any))
 
 function toPercent(value: number) {
-  return props.type === 'hsl' ? value * 100 : Math.round(Number(value.toFixed(2)) * 100)
+  return props.type === 'hsl'
+    ? value * 100
+    : Math.round(Number(value.toFixed(2)) * 100)
 }
 
 function drawBackground(ctx: CanvasRenderingContext2D) {

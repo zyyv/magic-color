@@ -5,9 +5,13 @@ import CodeSnippet from './CodeSnippet.vue'
 
 const props = defineProps<{ color: string, colors: ThemeMetas }>()
 const compareInput = ref('#ffffff')
-const compareColor = computed(() => mc.valid(compareInput.value.trim()) ? compareInput.value.trim() : null)
+const compareColor = computed(() => mc.valid(compareInput.value.trim())
+  ? compareInput.value.trim()
+  : null)
 const hashInput = ref('magic-color')
-const hashColor = computed(() => hashInput.value ? mc.hash(hashInput.value) : null)
+const hashColor = computed(() => hashInput.value
+  ? mc.hash(hashInput.value)
+  : null)
 const { copy, copied } = useClipboard()
 
 const metrics = computed(() => {
@@ -22,7 +26,9 @@ const metrics = computed(() => {
 const textColor = computed(() => mc.readable({ bgColor: props.color, textColor: '#ffffff', fallbackTextColor: '#000000' }))
 const textRatio = computed(() => mc.wcag(textColor.value, props.color))
 const sampleStyle = computed(() => ({ backgroundColor: props.color, color: textColor.value }))
-const temperature = computed(() => mc.warm(props.color) ? 'Warm' : 'Cool')
+const temperature = computed(() => mc.warm(props.color)
+  ? 'Warm'
+  : 'Cool')
 const readableCode = computed(() => `const text = mc.readable({ bgColor: ${JSON.stringify(props.color)}, textColor: '#ffffff', fallbackTextColor: '#000000' })\nmc.wcag(text, ${JSON.stringify(props.color)})`)
 const compareCode = computed(() => {
   if (!compareColor.value)

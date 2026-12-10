@@ -13,9 +13,18 @@ const emit = defineEmits<{ select: [] }>()
 const value = computed(() => props.type === 'WCAG'
   ? mc.wcag(props.color, props.backgroundColor)
   : Number(mc.apca(props.color, props.backgroundColor)))
-const passes = computed(() => props.type === 'WCAG' ? value.value >= props.ratio : Math.abs(value.value) >= props.ratio)
-const displayValue = computed(() => props.type === 'WCAG' ? value.value.toFixed(1) : value.value.toFixed(0))
-const style = computed(() => passes.value ? { backgroundColor: props.backgroundColor, color: mc.readable(props.backgroundColor) } : undefined)
+const passes = computed(() => props.type === 'WCAG'
+  ? value.value >= props.ratio
+  : Math.abs(value.value) >= props.ratio)
+const displayValue = computed(() => props.type === 'WCAG'
+  ? value.value.toFixed(1)
+  : value.value.toFixed(0))
+const style = computed(() => passes.value
+  ? {
+      backgroundColor: props.backgroundColor,
+      color: mc.readable(props.backgroundColor),
+    }
+  : undefined)
 </script>
 
 <template>

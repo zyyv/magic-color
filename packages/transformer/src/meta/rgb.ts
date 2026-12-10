@@ -39,10 +39,14 @@ export function rgbToHsl(color: RgbColor): HslColor {
 
   if (Math.abs(max - min) > 1e-6) {
     const delta = max - min
-    s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min)
+    s = l > 0.5
+      ? delta / (2 - max - min)
+      : delta / (max + min)
     switch (max) {
       case r:
-        h = (g - b) / delta + (g < b ? 6 : 0)
+        h = (g - b) / delta + (g < b
+          ? 6
+          : 0)
         break
       case g:
         h = (b - r) / delta + 2
@@ -66,14 +70,18 @@ export function rgbToHsb(color: RgbColor): HsbColor {
   const v = max
 
   const d = max - min
-  const s = max === 0 ? 0 : d / max
+  const s = max === 0
+    ? 0
+    : d / max
 
   if (max === min) {
     h = 0 // achromatic
   }
   else {
     switch (max) {
-      case r: h = (g - b) / d + (g < b ? 6 : 0)
+      case r: h = (g - b) / d + (g < b
+        ? 6
+        : 0)
         break
       case g: h = (b - r) / d + 2
         break
@@ -88,7 +96,9 @@ export function rgbToHsb(color: RgbColor): HsbColor {
 
 function srgbToLinear(channel: number): number {
   const value = channel / 255
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  return value <= 0.04045
+    ? value / 12.92
+    : ((value + 0.055) / 1.055) ** 2.4
 }
 
 export function rgbToLab(color: RgbColor): LabColor {
@@ -108,6 +118,8 @@ export function rgbToOklab(color: RgbColor): LabColor {
 export function rgbToOklch(color: RgbColor): LchColor {
   const [l, a, b] = rgbToOklab(color)
   const c = Math.sqrt(a * a + b * b)
-  const h = c < 0.00005 ? 0 : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
+  const h = c < 0.00005
+    ? 0
+    : (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
   return [l, c, h]
 }

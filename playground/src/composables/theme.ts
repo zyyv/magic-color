@@ -13,7 +13,9 @@ const CHANNEL_MAP: Record<string, string[]> = {
 
 export function useTheme() {
   const params = useUrlSearchParams('history')
-  const initialColor = typeof params.color === 'string' && mc.valid(params.color) ? params.color : '#529e82'
+  const initialColor = typeof params.color === 'string' && mc.valid(params.color)
+    ? params.color
+    : '#529e82'
   const color = ref(initialColor)
 
   watch(color, (v) => {

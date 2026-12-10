@@ -42,7 +42,9 @@ function generate(color: string): BasicColorShades['shades'] {
   const { hsl: [hue, saturation, lightness], lab } = colorChannels(color)
   const palette = findClosestPalette(lab)
   const lightnessDistance = (hsl: HslColor) => Math.abs(hsl[2] / 100 - lightness / 100)
-  const anchor = palette.reduce((best, shade) => lightnessDistance(best.hsl) < lightnessDistance(shade.hsl) ? best : shade)
+  const anchor = palette.reduce((best, shade) => lightnessDistance(best.hsl) < lightnessDistance(shade.hsl)
+    ? best
+    : shade)
   const hueShift = hue - anchor.hsl[0]
   const saturationScale = (saturation / 100) / (anchor.hsl[1] / 100)
 
@@ -50,9 +52,14 @@ function generate(color: string): BasicColorShades['shades'] {
     if (key === anchor.key)
       return { key, color }
 
-    const shiftedHue = hueShift === 0 ? hue : hsl[0] + hueShift
+    const shiftedHue = hueShift === 0
+      ? hue
+      : hsl[0] + hueShift
     const shiftedSaturation = roundChannel(Math.min(100, hsl[1] / 100 * saturationScale * 100))
-    return { key, color: hslToHex([shiftedHue, shiftedSaturation, hsl[2]]) }
+    return {
+      key,
+      color: hslToHex([shiftedHue, shiftedSaturation, hsl[2]]),
+    }
   })
 }
 
@@ -102,9 +109,13 @@ export function theme(color: string = random(), options: ThemeOptions = {}): The
   cache.set(key, shades)
 
   const entries = shades.map((shade) => {
-    const output = type === 'hex' || type === 'keyword' ? shade.color : new Magicolor(shade.color).css(type)
+    const output = type === 'hex' || type === 'keyword'
+      ? shade.color
+      : new Magicolor(shade.color).css(type)
     const entry: [keyof ThemeMetas, string] = [shade.key, output]
-    return render ? render(entry) : entry
+    return render
+      ? render(entry)
+      : entry
   })
 
   return Object.fromEntries(entries) as unknown as ThemeMetas

@@ -13,8 +13,12 @@ export function parseHex(color: HexColor) {
     throw new Error('Invalid HEX color format.')
 
   const digits = match[1]
-  const expanded = digits.length <= 4 ? digits.replace(/./g, '$&$&') : digits
-  const alpha = expanded.length === 8 ? Number.parseInt(expanded.slice(6), 16) / 255 : 1
+  const expanded = digits.length <= 4
+    ? digits.replace(/./g, '$&$&')
+    : digits
+  const alpha = expanded.length === 8
+    ? Number.parseInt(expanded.slice(6), 16) / 255
+    : 1
   return { values: `#${expanded.slice(0, 6)}`, alpha }
 }
 
@@ -38,10 +42,14 @@ export function hexToHsl(color: HexColor): HslColor {
 
   if (max !== min) {
     const delta = max - min
-    s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min)
+    s = l > 0.5
+      ? delta / (2 - max - min)
+      : delta / (max + min)
     switch (max) {
       case r:
-        h = (g - b) / delta + (g < b ? 6 : 0)
+        h = (g - b) / delta + (g < b
+          ? 6
+          : 0)
         break
       case g:
         h = (b - r) / delta + 2
@@ -78,5 +86,7 @@ export function hexToOklch(color: HexColor): LchColor {
 
 export function toHex(c: number) {
   const hex = Math.round(c).toString(16)
-  return hex.length === 1 ? `0${hex}` : hex
+  return hex.length === 1
+    ? `0${hex}`
+    : hex
 }

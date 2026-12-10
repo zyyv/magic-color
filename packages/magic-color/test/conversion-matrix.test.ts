@@ -2,7 +2,16 @@ import type { ColorType } from '@magic-color/transformer'
 import { mc } from 'magic-color'
 import { describe, expect, it } from 'vitest'
 
-const formats: ColorType[] = ['rgb', 'hex', 'hsl', 'hsb', 'lab', 'lch', 'oklab', 'oklch']
+const formats: ColorType[] = [
+  'rgb',
+  'hex',
+  'hsl',
+  'hsb',
+  'lab',
+  'lch',
+  'oklab',
+  'oklch',
+]
 
 describe('color conversion boundaries', () => {
   it('accepts four-digit HEX, percentage channels, and CSS angle units', () => {
@@ -44,10 +53,26 @@ describe('color conversion boundaries', () => {
   })
 
   it.each([
-    ['oklch(65% 0.3 30)', 'lab', [65, 0.3, 30]],
-    ['lab(60 120 80)', 'oklab', [60, 120, 80]],
-    ['lch(45 110 300)', 'oklch', [45, 110, 300]],
-    ['oklab(70% -0.28 0.18)', 'lch', [70, -0.28, 0.18]],
+    [
+      'oklch(65% 0.3 30)',
+      'lab',
+      [65, 0.3, 30],
+    ],
+    [
+      'lab(60 120 80)',
+      'oklab',
+      [60, 120, 80],
+    ],
+    [
+      'lch(45 110 300)',
+      'oklch',
+      [45, 110, 300],
+    ],
+    [
+      'oklab(70% -0.28 0.18)',
+      'lch',
+      [70, -0.28, 0.18],
+    ],
   ] as const)('round-trips wide-gamut %s through %s', (source, target, expected) => {
     const color = mc(source)
     const originalType = color.type
@@ -99,7 +124,14 @@ describe('color conversion boundaries', () => {
     expect(mc('transparent').css(true)).toBe('#00000000')
     expect(mc.theme('red')).toEqual(mc.theme('#ff0000'))
 
-    for (const input of ['rose', 'Purples', 'purple3', 'currentColor', 'inherit', 'constructor']) {
+    for (const input of [
+      'rose',
+      'Purples',
+      'purple3',
+      'currentColor',
+      'inherit',
+      'constructor',
+    ]) {
       expect(mc.valid(input)).toBeUndefined()
       expect(() => mc(input)).toThrow()
     }

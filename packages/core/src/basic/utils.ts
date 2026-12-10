@@ -61,9 +61,17 @@ export function resolveArgs<T extends ColorType = 'rgb'>(...args: any[]): [Color
   if (isNumber(input)) {
     if (args.length < 3 || args.length > 5)
       return
-    const type = isNumber(typeOrAlpha) ? 'rgb' : typeOrAlpha
-    const alpha = isNumber(typeOrAlpha) ? typeOrAlpha : channelAlpha
-    return [[input, inputType, inputAlpha] as Colors[T], type, alpha]
+    const type = isNumber(typeOrAlpha)
+      ? 'rgb'
+      : typeOrAlpha
+    const alpha = isNumber(typeOrAlpha)
+      ? typeOrAlpha
+      : channelAlpha
+    return [
+      [input, inputType, inputAlpha] as Colors[T],
+      type,
+      alpha,
+    ]
   }
 
   if (args.length > 3)
@@ -71,16 +79,33 @@ export function resolveArgs<T extends ColorType = 'rgb'>(...args: any[]): [Color
 
   if (isString(input)) {
     const parsed = resolveColorString(input)
-    const type = parsed.type === 'keyword' ? 'hex' : parsed.type
+    const type = parsed.type === 'keyword'
+      ? 'hex'
+      : parsed.type
     if (inputType !== undefined && inputType !== parsed.type && !(inputType === 'keyword' && type === 'hex')) {
       throw new TypeError(`Invalid color type: ${inputType}. Detected ${parsed.type}.`)
     }
-    return [parsed.values as Colors[T], type as ColorObject<T>['type'], inputAlpha === undefined ? parsed.alpha : inputAlpha]
+    return [
+      parsed.values as Colors[T],
+      type as ColorObject<T>['type'],
+      inputAlpha === undefined
+        ? parsed.alpha
+        : inputAlpha,
+    ]
   }
 
-  const alpha = inputAlpha === undefined ? 1 : inputAlpha
-  if (isArray(input))
-    return [input as Colors[T], inputType === undefined ? 'rgb' : inputType, alpha]
+  const alpha = inputAlpha === undefined
+    ? 1
+    : inputAlpha
+  if (isArray(input)) {
+    return [
+      input as Colors[T],
+      inputType === undefined
+        ? 'rgb'
+        : inputType,
+      alpha,
+    ]
+  }
 
   if (isObject(input)) {
     const type = inputType === undefined
@@ -88,7 +113,13 @@ export function resolveArgs<T extends ColorType = 'rgb'>(...args: any[]): [Color
       : inputType
     if (type === undefined)
       return
-    const channels = Object.hasOwn(CHANNEL_MAP, type) ? CHANNEL_MAP[type] : []
-    return [channels.map(channel => input[channel]) as Colors[T], type, alpha]
+    const channels = Object.hasOwn(CHANNEL_MAP, type)
+      ? CHANNEL_MAP[type]
+      : []
+    return [
+      channels.map(channel => input[channel]) as Colors[T],
+      type,
+      alpha,
+    ]
   }
 }

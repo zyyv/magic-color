@@ -68,7 +68,9 @@ export function useControlBlock(options: useControlBlockOptions = {}) {
   function handleMouseUp() {
     removeListeners()
     if (barRef.value) {
-      barRef.value.style.cursor = disable?.() ? 'not-allowed' : 'grab'
+      barRef.value.style.cursor = disable?.()
+        ? 'not-allowed'
+        : 'grab'
       barRef.value.style.transition = 'all 0.2s ease-in-out'
     }
   }
@@ -80,8 +82,12 @@ export function useControlBlock(options: useControlBlockOptions = {}) {
     e.stopPropagation()
     bar.style.transition = 'all 0.2s ease-in-out'
     updatePosition(
-      e.offsetX - (overflows ? bar.offsetWidth / 2 : 0),
-      e.offsetY - (overflows ? bar.offsetHeight / 2 : 0),
+      e.offsetX - (overflows
+        ? bar.offsetWidth / 2
+        : 0),
+      e.offsetY - (overflows
+        ? bar.offsetHeight / 2
+        : 0),
     )
   }
 
@@ -96,8 +102,12 @@ export function useControlBlock(options: useControlBlockOptions = {}) {
     const left = Math.min(Math.max(x, 0), width)
     const top = Math.min(Math.max(y, 0), height)
     onChange?.({
-      x: width > 0 ? left / width : 0,
-      y: height > 0 ? top / height : 0,
+      x: width > 0
+        ? left / width
+        : 0,
+      y: height > 0
+        ? top / height
+        : 0,
     })
     nextTick(() => {
       if (barRef.value) {

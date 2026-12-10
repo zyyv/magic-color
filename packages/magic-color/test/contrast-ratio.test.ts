@@ -52,9 +52,34 @@ describe('contrast ratio for APCA', () => {
   })
 
   it('reverseAPCA', () => {
-    const color = ['#000', '#888', '#FFF', '#000', '#aaa', '#123', '#def', '#123', '#444', '#006']
+    const color = [
+      '#000',
+      '#888',
+      '#FFF',
+      '#000',
+      '#aaa',
+      '#123',
+      '#def',
+      '#123',
+      '#444',
+      '#006',
+    ]
     const color4rev = '#a4a4a4'
-    const contrasts = [-60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60]
+    const contrasts = [
+      -60,
+      -50,
+      -40,
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+    ]
 
     expect(color.map(c => mc.apcaReverse(10, c, 'text'))).toMatchInlineSnapshot(`
       [

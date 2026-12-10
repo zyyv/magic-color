@@ -9,11 +9,15 @@ const multiplier = 3 * delta ** 2
 const offset = 4 / 29
 
 function labToXyzComponent(value: number): number {
-  return value > delta ? value ** 3 : multiplier * (value - offset)
+  return value > delta
+    ? value ** 3
+    : multiplier * (value - offset)
 }
 
 function xyzToLabComponent(value: number): number {
-  return value > delta ** 3 ? Math.cbrt(value) : value / multiplier + offset
+  return value > delta ** 3
+    ? Math.cbrt(value)
+    : value / multiplier + offset
 }
 
 export function labToXyzD50([l, a, b]: LabColor): Triplet {
@@ -27,7 +31,11 @@ export function labToXyzD50([l, a, b]: LabColor): Triplet {
 
 export function xyzD50ToLab(xyz: Triplet): LabColor {
   const [x, y, z] = xyz.map((value, index) => xyzToLabComponent(value / D50_WHITE[index]))
-  return [Math.max(0, 116 * y - 16), 500 * (x - y), 200 * (y - z)]
+  return [
+    Math.max(0, 116 * y - 16),
+    500 * (x - y),
+    200 * (y - z),
+  ]
 }
 
 // CSS Color 4 sRGB/XYZ matrices composed with the Bradford white-point transforms.

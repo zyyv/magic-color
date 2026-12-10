@@ -57,7 +57,11 @@ export function hsbToHsl(color: HsbColor): HslColor {
   s /= 100
   b /= 100
   const l = (2 - s) * b / 2
-  s = l > 0 && l < 1 ? s * b / (l < 0.5 ? l * 2 : 2 - l * 2) : 0
+  s = l > 0 && l < 1
+    ? s * b / (l < 0.5
+      ? l * 2
+      : 2 - l * 2)
+    : 0
 
   return [h, s * 100, l * 100]
 }

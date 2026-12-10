@@ -6,10 +6,16 @@ export default defineConfig({
     './src/index.ts',
   ],
   platform: 'neutral',
-  plugins: [Vue({ isProduction: true })],
+  plugins: [
+    Vue({ isProduction: true }),
+  ],
   dts: { vue: true },
   clean: true,
-  attw: { profile: 'strict', level: 'error', ignoreRules: ['cjs-resolves-to-esm'] },
+  attw: {
+    profile: 'strict',
+    level: 'error',
+    ignoreRules: ['cjs-resolves-to-esm'],
+  },
   deps: {
     neverBundle: [
       'vue',

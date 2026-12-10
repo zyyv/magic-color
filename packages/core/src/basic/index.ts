@@ -27,7 +27,9 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
       if (!SupportTypes.includes(type)) {
         throw new TypeError(`Invalid color type: ${type}.`)
       }
-      const values = Array.isArray(input) ? [...input] as [number, number, number] : input
+      const values = Array.isArray(input)
+        ? [...input] as [number, number, number]
+        : input
       if (Array.isArray(values) && (values.length !== 3 || !values.every(Number.isFinite))) {
         throw new TypeError('Color channels must be three finite numbers.')
       }
@@ -56,7 +58,9 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
 
   private toString(withAlpha = false, round = true, type: ColorType = this.type, values: Colors[ColorType] = this.values): string {
     if (type === 'hex' || type === 'keyword') {
-      return values + (withAlpha ? alphaToString(this.alpha, true) : '')
+      return values + (withAlpha
+        ? alphaToString(this.alpha, true)
+        : '')
     }
 
     // 处理数组类型的颜色值
@@ -64,27 +68,45 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
       switch (type) {
         case 'rgb':
         case 'hsl': {
-          const processedValues = (round ? (values as number[]).map(Math.round) : values) as number[]
-          return `${type}(${processedValues.join(' ')}${withAlpha ? ` / ${this.alpha}` : ''})`
+          const processedValues = (round
+            ? (values as number[]).map(Math.round)
+            : values) as number[]
+          return `${type}(${processedValues.join(' ')}${withAlpha
+            ? ` / ${this.alpha}`
+            : ''})`
         }
 
         case 'hsb': {
-          const processedValues = (round ? (values as number[]).map(Math.round) : values) as number[]
-          const formattedValues = (processedValues as number[]).map((c, i) => i > 0 ? `${c}%` : c).join(', ')
-          return `${type}${withAlpha ? 'a' : ''}(${formattedValues}${withAlpha ? `, ${this.alpha}` : ''})`
+          const processedValues = (round
+            ? (values as number[]).map(Math.round)
+            : values) as number[]
+          const formattedValues = (processedValues as number[]).map((c, i) => i > 0
+            ? `${c}%`
+            : c).join(', ')
+          return `${type}${withAlpha ? 'a' : ''}(${formattedValues}${withAlpha
+            ? `, ${this.alpha}`
+            : ''})`
         }
 
         case 'lab':
         case 'lch':
         case 'oklab':
         case 'oklch': {
-          const format = (n: number) => round ? Math.round(n * 1000) / 1000 : n
+          const format = (n: number) => round
+            ? Math.round(n * 1000) / 1000
+            : n
           const lightness = format(Math.min(100, Math.max(0, values[0])))
-          const L = type.startsWith('ok') ? `${lightness}%` : lightness
+          const L = type.startsWith('ok')
+            ? `${lightness}%`
+            : lightness
           const A = format(values[1])
           const B = format(values[2])
-          const alpha = round ? alphaToString(this.alpha) : this.alpha
-          return `${type}(${L} ${A} ${B}${withAlpha ? ` / ${alpha}` : ''})`
+          const alpha = round
+            ? alphaToString(this.alpha)
+            : this.alpha
+          return `${type}(${L} ${A} ${B}${withAlpha
+            ? ` / ${alpha}`
+            : ''})`
         }
 
         default:
@@ -118,7 +140,9 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
    * @returns 转换后的颜色值
    */
   private convert<K extends ColorType>(targetType: K): Colors[K] {
-    const target = targetType === 'keyword' ? 'hex' : targetType as ColorObject<ColorType>['type']
+    const target = targetType === 'keyword'
+      ? 'hex'
+      : targetType as ColorObject<ColorType>['type']
     if (!SupportTypes.includes(target)) {
       throw new TypeError(`Invalid target color type: ${targetType}.`)
     }
@@ -255,7 +279,9 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
     if (!round)
       return [...values]
 
-    const precision = type === 'oklab' || type === 'oklch' ? 1e6 : 1
+    const precision = type === 'oklab' || type === 'oklch'
+      ? 1e6
+      : 1
     return values.map(value => Math.round(value * precision) / precision) as [number, number, number]
   }
 
@@ -305,9 +331,13 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
       throw new RangeError(`Cannot revert ${deep} steps. Only ${this._stack.length} steps in history.`)
     }
 
-    const mc = deep === this._stack.length ? this._origin! : this._stack[this._stack.length - deep - 1]
+    const mc = deep === this._stack.length
+      ? this._origin!
+      : this._stack[this._stack.length - deep - 1]
     this.type = mc.type
-    this.values = Array.isArray(mc.values) ? [...mc.values] : mc.values
+    this.values = Array.isArray(mc.values)
+      ? [...mc.values]
+      : mc.values
     this.alpha = mc.alpha
     this._stack = this._stack.slice(0, this._stack.length - deep)
     if (this._stack.length === 0)
@@ -348,7 +378,9 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
 
     const values = this.value(type, false)
     if (!Array.isArray(values)) {
-      throw new TypeError(`Cannot ${action} value ${action === 'get' ? 'from' : 'on'} non-array type: ${type}`)
+      throw new TypeError(`Cannot ${action} value ${action === 'get'
+        ? 'from'
+        : 'on'} non-array type: ${type}`)
     }
 
     const channels = CHANNEL_MAP[type]

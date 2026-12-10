@@ -30,10 +30,16 @@ export function deltaEOfLab([L1, a1, b1]: LabColor, [L2, a2, b2]: LabColor, Kl =
   const avgCp = (C1p + C2p) / 2
   const arctan1 = rad2deg(atan2(b1, a1p))
   const arctan2 = rad2deg(atan2(b2, a2p))
-  const h1p = arctan1 >= 0 ? arctan1 : arctan1 + 360
-  const h2p = arctan2 >= 0 ? arctan2 : arctan2 + 360
+  const h1p = arctan1 >= 0
+    ? arctan1
+    : arctan1 + 360
+  const h2p = arctan2 >= 0
+    ? arctan2
+    : arctan2 + 360
   const avgHp
-    = abs(h1p - h2p) > 180 ? (h1p + h2p + 360) / 2 : (h1p + h2p) / 2
+    = abs(h1p - h2p) > 180
+      ? (h1p + h2p + 360) / 2
+      : (h1p + h2p) / 2
   const T
     = 1
       - 0.17 * cos(deg2rad(avgHp - 30))

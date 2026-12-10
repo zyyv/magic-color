@@ -20,7 +20,9 @@ const alpha = defineModel<number>('alpha')
 const hexDraft = shallowRef<string | null>(null)
 let pendingHex: string | undefined
 const hexV = computed({
-  get: () => hexDraft.value ?? (typeof colorValue.value === 'string' ? colorValue.value : ''),
+  get: () => hexDraft.value ?? (typeof colorValue.value === 'string'
+    ? colorValue.value
+    : ''),
   set: (v: string) => {
     hexDraft.value = v
     pendingHex = undefined
@@ -57,7 +59,9 @@ watch(type, resetHexDraft)
 
 function channelModel(index: 0 | 1 | 2) {
   return computed({
-    get: () => Array.isArray(colorValue.value) ? colorValue.value[index] : undefined,
+    get: () => Array.isArray(colorValue.value)
+      ? colorValue.value[index]
+      : undefined,
     set: (value) => {
       if (typeof value !== 'number' || !Number.isFinite(value) || !Array.isArray(colorValue.value))
         return
@@ -82,7 +86,9 @@ const alphaStringify = computed({
 
 function restoreNumberOnBlur(e: Event, value: number | undefined) {
   const target = e.target as HTMLInputElement
-  target.value = value === undefined ? '' : String(value)
+  target.value = value === undefined
+    ? ''
+    : String(value)
 }
 
 onMounted(() => {

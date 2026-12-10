@@ -80,7 +80,9 @@ interface ReadableOptions {
 export function getReadableTextColor(options: string): string
 export function getReadableTextColor(options: ReadableOptions): string
 export function getReadableTextColor(options: ReadableOptions | string) {
-  const _options = typeof options === 'string' ? { bgColor: options } : options
+  const _options = typeof options === 'string'
+    ? { bgColor: options }
+    : options
   const {
     bgColor,
     textColor = '#ffffff',
@@ -88,5 +90,7 @@ export function getReadableTextColor(options: ReadableOptions | string) {
     ratio = 4.5,
   } = _options
 
-  return calcWCAG(textColor, bgColor) >= ratio ? textColor : fallbackTextColor
+  return calcWCAG(textColor, bgColor) >= ratio
+    ? textColor
+    : fallbackTextColor
 }

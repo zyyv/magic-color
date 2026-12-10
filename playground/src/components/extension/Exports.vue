@@ -66,7 +66,10 @@ const langs = reactive<{
 const highlightCode = computedAsync(async () => {
   const key = props.name.toLowerCase().replace(/\s+/g, '-')
   const currentLang = langs.find(l => l.name === lang.value)!
-  const colorsValue = Object.fromEntries(Object.entries(props.colors).map(([k, v]) => [k, mc(v).css(exportType.value as unknown as ColorType)]))
+  const colorsValue = Object.fromEntries(Object.entries(props.colors).map(([k, v]) => [
+    k,
+    mc(v).css(exportType.value as unknown as ColorType),
+  ]))
   const formater = currentLang.formater
   const prettifyCode = (await prettierCode(formater(colorsValue as unknown as ThemeMetas, key), currentLang.parser)).trim()
   copyCode.value = prettifyCode

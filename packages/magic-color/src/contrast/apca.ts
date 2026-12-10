@@ -68,7 +68,9 @@ function APCAcontrast(txtY: number, bgY: number, places = -1) {
 
     // Low Contrast smooth rollout to prevent polarity reversal
     // and also a low-clip for very low contrasts
-    outputContrast = (SAPC < SA98G.loClip) ? 0.0 : SAPC - SA98G.loBoWoffset
+    outputContrast = (SAPC < SA98G.loClip)
+      ? 0.0
+      : SAPC - SA98G.loBoWoffset
   }
   else { // For reverse polarity, light text on dark (WoB)
     // WoB should always return negative value.
@@ -77,7 +79,9 @@ function APCAcontrast(txtY: number, bgY: number, places = -1) {
     SAPC = (bgY ** SA98G.revBG
       - txtY ** SA98G.revTXT) * SA98G.scaleWoB
 
-    outputContrast = (SAPC > -SA98G.loClip) ? 0.0 : SAPC + SA98G.loWoBoffset
+    outputContrast = (SAPC > -SA98G.loClip)
+      ? 0.0
+      : SAPC + SA98G.loWoBoffset
   }
 
   // return Lc (lightness contrast) as a signed numeric value
@@ -123,15 +127,21 @@ export function reverseAPCA(
     return false
   // abs contrast must be > 9
 
-  let knownY = color ? sRGBtoY(new Magicolor(color).value('rgb')) : 1.0
+  let knownY = color
+    ? sRGBtoY(new Magicolor(color).value('rgb'))
+    : 1.0
   let unknownY = knownY
   let knownExp
   let unknownExp
 
   /// //   APCA   0.0.98G - 4g - W3 Compatible Constants   ////////////////////
 
-  const scale = contrast > 0 ? SA98G.scaleBoW : SA98G.scaleWoB
-  const offset = contrast > 0 ? SA98G.loBoWoffset : -SA98G.loWoBoffset
+  const scale = contrast > 0
+    ? SA98G.scaleBoW
+    : SA98G.scaleWoB
+  const offset = contrast > 0
+    ? SA98G.loBoWoffset
+    : -SA98G.loWoBoffset
 
   contrast = (Number.parseFloat(contrast.toString()) * 0.01 + offset) / scale
 
@@ -142,15 +152,23 @@ export function reverseAPCA(
 
   // set the known and unknown exponents
   if (knownType === 'background') {
-    knownExp = contrast > 0 ? SA98G.normBG : SA98G.revBG
-    unknownExp = contrast > 0 ? SA98G.normTXT : SA98G.revTXT
+    knownExp = contrast > 0
+      ? SA98G.normBG
+      : SA98G.revBG
+    unknownExp = contrast > 0
+      ? SA98G.normTXT
+      : SA98G.revTXT
     unknownY = (knownY ** knownExp - contrast) ** (1 / unknownExp)
     if (Number.isNaN(unknownY))
       return false
   }
   else if (knownType === 'text') {
-    knownExp = contrast > 0 ? SA98G.normTXT : SA98G.revTXT
-    unknownExp = contrast > 0 ? SA98G.normBG : SA98G.revBG
+    knownExp = contrast > 0
+      ? SA98G.normTXT
+      : SA98G.revTXT
+    unknownExp = contrast > 0
+      ? SA98G.normBG
+      : SA98G.revBG
     unknownY = (contrast + knownY ** knownExp) ** (1 / unknownExp)
     if (Number.isNaN(unknownY))
       return false

@@ -12,7 +12,9 @@ describe('utils scoped', () => {
   const hsl = `hsl(${hslValue.join(' ')})`
 
   const hsbValue = [22, 90, 82]
-  const hsb = `hsb(${hsbValue.map((v, i) => i === 0 ? v : `${v}%`).join(', ')})`
+  const hsb = `hsb(${hsbValue.map((v, i) => i === 0
+    ? v
+    : `${v}%`).join(', ')})`
 
   const isnotHex = 'rgb(255 0 0 / 0.5)'
   const isnotRgb = 'rgb(255, 0)'
@@ -88,15 +90,92 @@ describe('utils scoped', () => {
 
 it('resolveArgs', () => {
   const testCases = [
-    { args: [255, 0, 0, 1], expected: [[255, 0, 0], 'rgb', 1] },
-    { args: [255, 0, 0, 0.5], expected: [[255, 0, 0], 'rgb', 0.5] },
-    { args: [255, 0, 0, 'rgb'], expected: [[255, 0, 0], 'rgb', 1] },
-    { args: [[255, 0, 0], 'rgb', 0.5], expected: [[255, 0, 0], 'rgb', 0.5] },
-    { args: [{ r: 255, g: 0, b: 0 }, 'rgb', 1], expected: [[255, 0, 0], 'rgb', 1] },
-    { args: [{ h: 100, s: 50, l: 50 }, 'hsl', 1], expected: [[100, 50, 50], 'hsl', 1] },
-    { args: [{ h: 100, s: 50, l: 50 }], expected: [[100, 50, 50], 'hsl', 1] },
-    { args: [255, 0, 0, 'rgb', 1], expected: [[255, 0, 0], 'rgb', 1] },
-    { args: ['rgba(255,0,0,0.5)', 'rgb'], expected: [[255, 0, 0], 'rgb', 0.5] },
+    {
+      args: [255, 0, 0, 1],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        1,
+      ],
+    },
+    {
+      args: [255, 0, 0, 0.5],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        0.5,
+      ],
+    },
+    {
+      args: [255, 0, 0, 'rgb'],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        1,
+      ],
+    },
+    {
+      args: [
+        [255, 0, 0],
+        'rgb',
+        0.5,
+      ],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        0.5,
+      ],
+    },
+    {
+      args: [
+        { r: 255, g: 0, b: 0 },
+        'rgb',
+        1,
+      ],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        1,
+      ],
+    },
+    {
+      args: [
+        { h: 100, s: 50, l: 50 },
+        'hsl',
+        1,
+      ],
+      expected: [
+        [100, 50, 50],
+        'hsl',
+        1,
+      ],
+    },
+    {
+      args: [
+        { h: 100, s: 50, l: 50 },
+      ],
+      expected: [
+        [100, 50, 50],
+        'hsl',
+        1,
+      ],
+    },
+    {
+      args: [255, 0, 0, 'rgb', 1],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        1,
+      ],
+    },
+    {
+      args: ['rgba(255,0,0,0.5)', 'rgb'],
+      expected: [
+        [255, 0, 0],
+        'rgb',
+        0.5,
+      ],
+    },
   ]
 
   const args = testCases.map(({ args }) => args)

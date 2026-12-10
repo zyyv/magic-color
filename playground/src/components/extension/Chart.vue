@@ -52,10 +52,14 @@ function getLabels(type: ColorType) {
 }
 
 function getData(colors: ThemeMetas, type: ColorType, index: number) {
-  const targetType = (type === 'hex' || type === 'keyword') ? 'rgb' : type
+  const targetType = (type === 'hex' || type === 'keyword')
+    ? 'rgb'
+    : type
   return Object.values(colors).map((c) => {
     const val = new Magicolor(c).value(targetType, false)
-    return Array.isArray(val) ? val[index] : 0
+    return Array.isArray(val)
+      ? val[index]
+      : 0
   })
 }
 
@@ -73,8 +77,16 @@ function updateChart() {
   chart.data.datasets.forEach((dataset, i) => {
     dataset.label = labels[i]
     dataset.data = getData(props.colors, props.type, i)
-    dataset.borderColor = props.colors[i === 0 ? 300 : i === 1 ? 500 : 700]
-    dataset.backgroundColor = props.colors[i === 0 ? 300 : i === 1 ? 500 : 700]
+    dataset.borderColor = props.colors[i === 0
+      ? 300
+      : i === 1
+        ? 500
+        : 700]
+    dataset.backgroundColor = props.colors[i === 0
+      ? 300
+      : i === 1
+        ? 500
+        : 700]
   })
   const labelColor = isDark.value ? '#aaa' : '#68776c'
   const gridColor = isDark.value ? '#ffffff12' : '#18302412'
@@ -103,7 +115,19 @@ onMounted(() => {
     chart = new Chart(chartRef.value, {
       type: 'line',
       data: {
-        labels: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
+        labels: [
+          50,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          950,
+        ],
         datasets: [
           {
             label: labels[0],
@@ -140,17 +164,27 @@ onMounted(() => {
         plugins: {
           legend: {
             display: true,
-            labels: { color: isDark.value ? '#aaa' : '#68776c' },
+            labels: {
+              color: isDark.value ? '#aaa' : '#68776c',
+            },
           },
         },
         scales: {
           x: {
-            ticks: { color: isDark.value ? '#aaa' : '#68776c' },
-            grid: { color: isDark.value ? '#ffffff12' : '#18302412' },
+            ticks: {
+              color: isDark.value ? '#aaa' : '#68776c',
+            },
+            grid: {
+              color: isDark.value ? '#ffffff12' : '#18302412',
+            },
           },
           y: {
-            ticks: { color: isDark.value ? '#aaa' : '#68776c' },
-            grid: { color: isDark.value ? '#ffffff12' : '#18302412' },
+            ticks: {
+              color: isDark.value ? '#aaa' : '#68776c',
+            },
+            grid: {
+              color: isDark.value ? '#ffffff12' : '#18302412',
+            },
           },
         },
         interaction: {

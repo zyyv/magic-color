@@ -8,10 +8,14 @@ describe('utils scoped', () => {
   const rgb = `rgb(${rgbValue.join(' ')})`
 
   const hslValue = [22, 82, 45]
-  const hsl = `hsl(${hslValue.map((v, i) => i === 0 ? v : `${v}%`).join(', ')})`
+  const hsl = `hsl(${hslValue.map((v, i) => i === 0
+    ? v
+    : `${v}%`).join(', ')})`
 
   const hsbValue = [22, 90, 82]
-  const hsb = `hsb(${hsbValue.map((v, i) => i === 0 ? v : `${v}%`).join(', ')})`
+  const hsb = `hsb(${hsbValue.map((v, i) => i === 0
+    ? v
+    : `${v}%`).join(', ')})`
 
   // 是否在误差允许范围内
   function isClose(a: number, b: number, tolerance = 1) {
@@ -126,7 +130,17 @@ describe('utils scoped', () => {
 
   it('darken and lighten', () => {
     const color = new Magicolor(hex)
-    const amounts = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    const amounts = [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+    ]
 
     expect(amounts.map(amount => color.darken(amount).hex())).toEqual([
       '#cb560e',
@@ -167,7 +181,10 @@ describe('utils scoped', () => {
     expect(lab.darken(10).values).toEqual([0, 20.375, -30.625])
 
     const blue = new Magicolor('#3b82f680')
-    for (const unchanged of [blue.lighten(0), blue.darken(0)]) {
+    for (const unchanged of [
+      blue.lighten(0),
+      blue.darken(0),
+    ]) {
       expect(unchanged).not.toBe(blue)
       expect(unchanged.css(true)).toBe('#3b82f680')
     }
@@ -214,7 +231,12 @@ describe('utils scoped', () => {
     expect(() => new Magicolor(sparse as RgbColor)).toThrow('Color channels must be three finite numbers')
     const color = new Magicolor('#f00')
     color.alpha = 0.5
-    for (const invalid of [-1, 2, Number.NaN, Number.POSITIVE_INFINITY]) {
+    for (const invalid of [
+      -1,
+      2,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+    ]) {
       expect(() => {
         color.alpha = invalid
       }).toThrow('Alpha must be a finite number')

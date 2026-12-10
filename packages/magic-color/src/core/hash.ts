@@ -6,7 +6,9 @@ import { Magicolor } from '@magic-color/core'
  * Use `fnv1a` for an order-sensitive hash over UTF-8.
  */
 export function hash(inputString: string, type: ColorType = 'hex', algorithm: 'fnv1a' | 'legacy' = 'legacy'): string {
-  return new Magicolor(algorithm === 'legacy' ? legacyHash(inputString) : fnv1aHash(inputString), 'rgb').css(type)
+  return new Magicolor(algorithm === 'legacy'
+    ? legacyHash(inputString)
+    : fnv1aHash(inputString), 'rgb').css(type)
 }
 
 function fnv1aHash(inputString: string): RgbColor {

@@ -9,8 +9,16 @@ type ContrastType = 'WCAG' | 'APCA'
 const type = ref<ContrastType>('APCA')
 const threshold = ref(0)
 const options = computed(() => type.value === 'WCAG'
-  ? [{ label: 'All', value: 1 }, { label: 'AA 4.5+', value: 4.5 }, { label: 'AAA 7+', value: 7 }]
-  : [{ label: 'All', value: 0 }, { label: 'Lc 75+', value: 75 }, { label: 'Lc 90+', value: 90 }])
+  ? [
+      { label: 'All', value: 1 },
+      { label: 'AA 4.5+', value: 4.5 },
+      { label: 'AAA 7+', value: 7 },
+    ]
+  : [
+      { label: 'All', value: 0 },
+      { label: 'Lc 75+', value: 75 },
+      { label: 'Lc 90+', value: 90 },
+    ])
 const entries = computed(() => [
   { label: 'White', color: '#ffffff' },
   ...Object.entries(props.colors).map(([label, color]) => ({ label, color })),
@@ -22,7 +30,9 @@ const selectedBackground = computed(() => entries.value.find(entry => entry.labe
 const ratioCode = computed(() => {
   const foreground = JSON.stringify(selectedForeground.value.color)
   const background = JSON.stringify(selectedBackground.value.color)
-  return type.value === 'WCAG' ? `mc.wcag(${foreground}, ${background})` : `mc.apca(${foreground}, ${background})`
+  return type.value === 'WCAG'
+    ? `mc.wcag(${foreground}, ${background})`
+    : `mc.apca(${foreground}, ${background})`
 })
 
 watch(type, () => threshold.value = options.value[0].value)

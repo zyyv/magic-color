@@ -29,12 +29,17 @@ export function isWarmColor(color: string): boolean {
     const min = Math.min(r, g, b)
     const delta = max - min
 
-    if (max === r)
-      hue = (g - b) / delta + (g < b ? 6 : 0)
-    else if (max === g)
+    if (max === r) {
+      hue = (g - b) / delta + (g < b
+        ? 6
+        : 0)
+    }
+    else if (max === g) {
       hue = (b - r) / delta + 2
-    else
+    }
+    else {
       hue = (r - g) / delta + 4
+    }
 
     hue *= 60
   }
