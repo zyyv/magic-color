@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ColorType } from 'magic-color'
-import { computed, onMounted } from 'vue'
+import { isHex, parseHex } from 'magic-color'
+import { computed, onMounted, shallowRef, watch } from 'vue'
 
 type ArrayValue = [number, number, number]
 
@@ -16,47 +17,72 @@ const type = defineModel<ColorType>('type')
 const colorValue = defineModel<string | ArrayValue>('color')
 const alpha = defineModel<number>('alpha')
 
+const hexDraft = shallowRef<string | null>(null)
+let pendingHex: string | undefined
 const hexV = computed({
-  get: () => {
-    return type.value === 'hex' ? colorValue.value as string : ''
-  },
+  get: () => hexDraft.value ?? (typeof colorValue.value === 'string' ? colorValue.value : ''),
   set: (v: string) => {
-    colorValue.value = v
+    hexDraft.value = v
+    pendingHex = undefined
+    const candidate = v.trim()
+    // Four digits can also be an intermediate value while typing six or eight.
+    if (candidate.replace(/^#/, '').length !== 4 && isHex(candidate)) {
+      pendingHex = parseHex(candidate).values.toLowerCase()
+      colorValue.value = candidate
+    }
   },
 })
 
-const v0 = computed({
-  get: () => (colorValue.value as ArrayValue)[0],
-  set: (v: number) => {
-    colorValue.value = [v, (colorValue.value as ArrayValue)[1], (colorValue.value as ArrayValue)[2]]
-  },
-})
+function finishHexEdit() {
+  const candidate = hexDraft.value?.trim()
+  if (candidate?.replace(/^#/, '').length === 4 && isHex(candidate))
+    colorValue.value = candidate
+  resetHexDraft()
+}
 
-const v1 = computed({
-  get: () => (colorValue.value as ArrayValue)[1],
-  set: (v: number) => {
-    colorValue.value = [(colorValue.value as ArrayValue)[0], v, (colorValue.value as ArrayValue)[2]]
-  },
-})
+function resetHexDraft() {
+  hexDraft.value = null
+  pendingHex = undefined
+}
 
-const v2 = computed({
-  get: () => (colorValue.value as ArrayValue)[2],
-  set: (v: number) => {
-    colorValue.value = [(colorValue.value as ArrayValue)[0], (colorValue.value as ArrayValue)[1], v]
-  },
+watch([colorValue, alpha], ([value]) => {
+  // Keep the text being typed when the model echoes a normalized local edit.
+  if (pendingHex && typeof value === 'string' && isHex(value) && parseHex(value).values.toLowerCase() === pendingHex) {
+    pendingHex = undefined
+    return
+  }
+  resetHexDraft()
 })
+watch(type, resetHexDraft)
+
+function channelModel(index: 0 | 1 | 2) {
+  return computed({
+    get: () => Array.isArray(colorValue.value) ? colorValue.value[index] : undefined,
+    set: (value) => {
+      if (typeof value !== 'number' || !Number.isFinite(value) || !Array.isArray(colorValue.value))
+        return
+      const channels: ArrayValue = [...colorValue.value]
+      channels[index] = value
+      colorValue.value = channels
+    },
+  })
+}
+
+const v0 = channelModel(0)
+const v1 = channelModel(1)
+const v2 = channelModel(2)
 
 const alphaStringify = computed({
-  get: () => Math.round(alpha.value! * 100),
+  get: () => Math.round((alpha.value ?? 1) * 100),
   set: (v: number) => {
-    alpha.value = Math.min(1, Math.max(0, Number((v / 100).toFixed(2))))
+    if (Number.isFinite(v))
+      alpha.value = Math.min(1, Math.max(0, Number((v / 100).toFixed(2))))
   },
 })
 
-function handleAlphaBlur(e: Event) {
+function restoreNumberOnBlur(e: Event, value: number | undefined) {
   const target = e.target as HTMLInputElement
-  if (alphaStringify.value !== Number(target.value))
-    target.value = String(alphaStringify.value)
+  target.value = value === undefined ? '' : String(value)
 }
 
 onMounted(() => {
@@ -139,6 +165,8 @@ onMounted(() => {
             background-color: transparent;
             width: 100%;
           "
+          @blur="finishHexEdit"
+          @keydown.enter="finishHexEdit"
         >
       </label>
       <template v-else>
@@ -154,6 +182,7 @@ onMounted(() => {
             v-model.number="v0"
             type="number"
             min="0"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;
@@ -161,6 +190,7 @@ onMounted(() => {
               background-color: transparent;
               width: 100%;
             "
+            @blur="restoreNumberOnBlur($event, v0)"
           >
         </label>
         <label
@@ -174,6 +204,7 @@ onMounted(() => {
           <input
             v-model.number="v1"
             type="number"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;
@@ -181,6 +212,7 @@ onMounted(() => {
               background-color: transparent;
               width: 100%;
             "
+            @blur="restoreNumberOnBlur($event, v1)"
           >
         </label>
         <label
@@ -194,6 +226,7 @@ onMounted(() => {
           <input
             v-model.number="v2"
             type="number"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;
@@ -201,6 +234,7 @@ onMounted(() => {
               background-color: transparent;
               width: 100%;
             "
+            @blur="restoreNumberOnBlur($event, v2)"
           >
         </label>
       </template>
@@ -224,7 +258,7 @@ onMounted(() => {
             background-color: transparent;
             width: 100%;
           "
-          @blur="handleAlphaBlur"
+          @blur="restoreNumberOnBlur($event, alphaStringify)"
         >
       </label>
     </div>
