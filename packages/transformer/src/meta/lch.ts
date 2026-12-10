@@ -17,6 +17,7 @@ export function parseLch(color: string) {
   const parsed = matchLch(color)
   if (!parsed)
     throw new Error('Invalid LCH color format.')
+  parsed.values[1] = Math.max(0, parsed.values[1])
   return parsed
 }
 

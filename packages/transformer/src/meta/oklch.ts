@@ -17,6 +17,7 @@ export function parseOklch(color: string) {
   const parsed = matchOklch(color)
   if (!parsed)
     throw new Error('Invalid OKLCH color format.')
+  parsed.values[1] = Math.max(0, parsed.values[1])
   return parsed
 }
 

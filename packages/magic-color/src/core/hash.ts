@@ -1,19 +1,18 @@
 import type { ColorType, RgbColor } from '@magic-color/core'
 import { Magicolor } from '@magic-color/core'
 
-const encoder = new TextEncoder()
-
 /**
- * Hash a string to a color using FNV-1a over UTF-8.
- * Use `legacy` to reproduce color assignments from earlier versions.
+ * Hash a string to a color. The default preserves existing color assignments.
+ * Use `fnv1a` for an order-sensitive hash over UTF-8.
  */
-export function hash(inputString: string, type: ColorType = 'hex', algorithm: 'fnv1a' | 'legacy' = 'fnv1a'): string {
+export function hash(inputString: string, type: ColorType = 'hex', algorithm: 'fnv1a' | 'legacy' = 'legacy'): string {
   return new Magicolor(algorithm === 'legacy' ? legacyHash(inputString) : fnv1aHash(inputString), 'rgb').css(type)
 }
 
 function fnv1aHash(inputString: string): RgbColor {
+  const bytes = new TextEncoder().encode(inputString)
   let hash = 0x811C9DC5
-  for (const byte of encoder.encode(inputString))
+  for (const byte of bytes)
     hash = Math.imul(hash ^ byte, 0x01000193)
   return [(hash >>> 16) & 0xFF, (hash >>> 8) & 0xFF, hash & 0xFF]
 }

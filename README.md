@@ -99,6 +99,8 @@ const color = mc('#ffffff', 'hex', 1) // specify opacity
 
 CSS `lab()` and `lch()` use the D50 white point. In `oklab()` and `oklch()` strings, lightness can be written as a number from 0 to 1 or as a percentage. For example, `0.62` and `62%` both represent 62% lightness.
 
+When a conversion produces lightness outside 0–100, `.css()` clamps it to that range for Lab, LCH, OKLab, and OKLCH strings. The channel arrays retain the converted lightness.
+
 CSS named colors are case-insensitive and are stored as HEX. For example, `mc('red').hex()` returns `'#ff0000'` and `mc('transparent').css(true)` returns `'#00000000'`. To use a color from Uno or ColorBrewer, import the palette from `@magic-color/transformer/colors` and pass a swatch such as `UnoColors.red[400]` to `mc()`.
 
 `mc.wcag(textColor, backgroundColor)` returns the full contrast ratio for threshold comparisons. Both `mc.wcag()` and `mc.apca()` composite translucent text over its background and translucent backgrounds over white. Round the WCAG result when displaying it.
@@ -140,7 +142,7 @@ Refer to the [type documentation](https://github.com/zyyv/magic-color/blob/main/
 
 And more...
 
-`mc.hash(input)` uses FNV-1a and incorporates character order. Existing color assignments can use `mc.hash(input, 'hex', 'legacy')`.
+`mc.hash(input)` preserves existing color assignments. Use `mc.hash(input, 'hex', 'fnv1a')` for an order-sensitive hash.
 
 ### mc.theme
 

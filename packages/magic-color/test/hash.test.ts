@@ -2,14 +2,16 @@ import { mc } from 'magic-color'
 import { describe, expect, it } from 'vitest'
 
 describe('hash colors', () => {
-  it('uses FNV-1a by default and preserves the legacy mapping on request', () => {
-    expect(mc.hash('hello')).toBe('#9f2cab')
+  it('keeps existing color assignments by default and supports FNV-1a on request', () => {
+    expect(mc.hash('example')).toBe('#1dbaae')
     expect(mc.hash('example', 'hex', 'legacy')).toBe('#1dbaae')
+    expect(mc.hash('hello', 'hex', 'fnv1a')).toBe('#9f2cab')
   })
 
-  it('includes character order for ASCII and Unicode inputs', () => {
-    expect(new Set(['abc', 'bca', 'cba'].map(input => mc.hash(input))).size).toBe(3)
-    expect(mc.hash('张三')).not.toBe(mc.hash('三张'))
+  it('includes character order for ASCII and Unicode inputs with FNV-1a', () => {
+    const hash = (input: string) => mc.hash(input, 'hex', 'fnv1a')
+    expect(new Set(['abc', 'bca', 'cba'].map(hash)).size).toBe(3)
+    expect(hash('张三')).not.toBe(hash('三张'))
   })
 
   it('should generate consistent color for the same input', () => {

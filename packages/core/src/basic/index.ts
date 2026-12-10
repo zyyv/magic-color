@@ -78,12 +78,11 @@ export class Magicolor<T extends ColorType> implements ColorObject<ColorType> {
         case 'lch':
         case 'oklab':
         case 'oklch': {
-          const v = values as number[]
           const format = (n: number) => round ? Math.round(n * 1000) / 1000 : n
-          const isOk = type.startsWith('ok')
-          const L = isOk ? `${format(v[0])}%` : format(v[0])
-          const A = format(v[1])
-          const B = format(v[2])
+          const lightness = format(Math.min(100, Math.max(0, values[0])))
+          const L = type.startsWith('ok') ? `${lightness}%` : lightness
+          const A = format(values[1])
+          const B = format(values[2])
           const alpha = round ? alphaToString(this.alpha) : this.alpha
           return `${type}(${L} ${A} ${B}${withAlpha ? ` / ${alpha}` : ''})`
         }

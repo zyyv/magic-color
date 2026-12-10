@@ -55,6 +55,40 @@ describe('color conversion boundaries', () => {
     expect(converted.values).toEqual(expected.map(channel => expect.closeTo(channel, 4)))
   })
 
+  it.each([
+    ['lab(100 80 80 / 0.375)', 'oklab', 100],
+    ['lab(0 100 100 / 0.375)', 'oklch', 0],
+    ['oklch(100% 0.4 180 / 0.375)', 'lab', 100],
+    ['oklch(100% 0.4 180 / 0.375)', 'lch', 100],
+  ] as const)('serializes %s as parseable %s CSS with bounded lightness', (source, target, lightness) => {
+    const color = mc(source)
+    const channels = color.value(target, false)
+    expect(channels[0]).not.toBe(lightness)
+
+    for (const round of [true, false]) {
+      const parsed = mc(color.css(target, true, round))
+      const [serializedLightness, first, second] = parsed.value(target, false)
+      expect(serializedLightness).toBe(lightness)
+      expect(first).toBeCloseTo(channels[1], 3)
+      expect(second).toBeCloseTo(channels[2], 3)
+      expect(parsed.alpha).toBe(0.375)
+    }
+
+    expect(color.value(target, false)).toEqual(channels)
+  })
+
+  it.each([
+    ['lch(50% -40 180 / 0.5)', 'lch', '#777777'],
+    ['lch(50% -20% 180 / 0.5)', 'lch', '#777777'],
+    ['oklch(50% -0.2 180 / 0.5)', 'oklch', '#636363'],
+    ['oklch(50% -20% 180 / 0.5)', 'oklch', '#636363'],
+  ] as const)('clamps negative CSS chroma in %s to zero', (source, type, hex) => {
+    const color = mc(source)
+    expect(color.value(type, false)).toEqual([50, 0, 180])
+    expect(color.hex()).toBe(hex)
+    expect(color.alpha).toBe(0.5)
+  })
+
   it('resolves CSS named colors to HEX and keeps their opacity', () => {
     expect(mc.valid(' ReD ')).toBe('keyword')
     expect(mc(' ReD ').type).toBe('hex')

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ColorType } from 'magic-color'
-import { guessType } from 'magic-color'
-import { computed, onMounted, ref, watch } from 'vue'
+import { isHex, parseHex } from 'magic-color'
+import { computed, onMounted, shallowRef, watch } from 'vue'
 
 type ArrayValue = [number, number, number]
 
@@ -17,28 +17,43 @@ const type = defineModel<ColorType>('type')
 const colorValue = defineModel<string | ArrayValue>('color')
 const alpha = defineModel<number>('alpha')
 
-const hexDraft = ref<string | null>(null)
+const hexDraft = shallowRef<string | null>(null)
+let pendingHex: string | undefined
 const hexV = computed({
   get: () => hexDraft.value ?? (typeof colorValue.value === 'string' ? colorValue.value : ''),
   set: (v: string) => {
     hexDraft.value = v
+    pendingHex = undefined
     const candidate = v.trim()
     // Four digits can also be an intermediate value while typing six or eight.
-    if (candidate.replace(/^#/, '').length !== 4 && guessType(candidate) === 'hex')
+    if (candidate.replace(/^#/, '').length !== 4 && isHex(candidate)) {
+      pendingHex = parseHex(candidate).values.toLowerCase()
       colorValue.value = candidate
+    }
   },
 })
 
 function finishHexEdit() {
   const candidate = hexDraft.value?.trim()
-  if (candidate?.replace(/^#/, '').length === 4 && guessType(candidate) === 'hex')
+  if (candidate?.replace(/^#/, '').length === 4 && isHex(candidate))
     colorValue.value = candidate
-  hexDraft.value = null
+  resetHexDraft()
 }
 
-watch(type, () => {
+function resetHexDraft() {
   hexDraft.value = null
+  pendingHex = undefined
+}
+
+watch([colorValue, alpha], ([value]) => {
+  // Keep the text being typed when the model echoes a normalized local edit.
+  if (pendingHex && typeof value === 'string' && isHex(value) && parseHex(value).values.toLowerCase() === pendingHex) {
+    pendingHex = undefined
+    return
+  }
+  resetHexDraft()
 })
+watch(type, resetHexDraft)
 
 function channelModel(index: 0 | 1 | 2) {
   return computed({
@@ -167,6 +182,7 @@ onMounted(() => {
             v-model.number="v0"
             type="number"
             min="0"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;
@@ -188,6 +204,7 @@ onMounted(() => {
           <input
             v-model.number="v1"
             type="number"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;
@@ -209,6 +226,7 @@ onMounted(() => {
           <input
             v-model.number="v2"
             type="number"
+            step="any"
             class="no-spinners"
             style="
               text-align: center;

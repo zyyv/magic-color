@@ -26,7 +26,7 @@ const alpha = computed({
   },
 })
 
-function updateColor(updated: Magicolor<ColorType>, opacity?: number, round = true) {
+function updateColor(updated: Magicolor<ColorType>, round: boolean, opacity?: number) {
   updated.alpha = opacity ?? alpha.value
   const includeAlpha = props.alpha === undefined && (opacity !== undefined || updated.alpha !== 1)
   color.value = updated.css(type.value, includeAlpha, round)
@@ -38,12 +38,19 @@ const panelType = computed(() => type.value === 'hsl' ? 'hsl' : 'hsb')
 const panelColor = computed({
   get: () => panelType.value === 'hsl' ? currentColor.value.hsl(false) : currentColor.value.hsb(),
   set: (v) => {
-    updateColor(mc(v, panelType.value), undefined, panelType.value !== 'hsl')
+    updateColor(mc(v, panelType.value), panelType.value !== 'hsl')
   },
 })
 
 const hue = computed({
-  get: () => panelColor.value[0] / 360,
+  get: () => {
+    const angle = panelColor.value[0]
+    if (angle >= 0 && angle <= 360)
+      return angle / 360
+
+    const wrapped = angle % 360
+    return (wrapped < 0 ? wrapped + 360 : wrapped) / 360
+  },
   set: (v) => {
     const [, saturation, lightnessOrBrightness] = panelColor.value
     panelColor.value = [Math.round(v * 360), saturation, lightnessOrBrightness]
@@ -62,12 +69,12 @@ const colorValue = computed({
   get: () => {
     if (type.value === 'hex' && props.alpha === undefined && currentColor.value.alpha !== 1)
       return currentColor.value.css('hex', true)
-    return currentColor.value.value(type.value)
+    return currentColor.value.value(type.value, false)
   },
   set: (v: ColorValue) => {
     const updated = mc(v, type.value)
     const digits = typeof v === 'string' ? v.replace(/^#/, '').length : 0
-    updateColor(updated, digits === 4 || digits === 8 ? updated.alpha : undefined)
+    updateColor(updated, false, digits === 4 || digits === 8 ? updated.alpha : undefined)
   },
 })
 
